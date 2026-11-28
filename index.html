@@ -326,6 +326,18 @@
     </header>
 
     <main class="wrap" id="menu">
+
+      <!-- ===================== অর্ডারের অবস্থা ===================== -->
+      <section aria-labelledby="status-h">
+        <div class="sec-head"><h2 id="status-h">অর্ডারের অবস্থা দেখুন</h2><div class="rule"></div></div>
+        <p class="sec-sub">অর্ডারের সময় যে মোবাইল নম্বরটি দিয়েছিলেন, সেটি লিখলেই আপনার অর্ডারগুলোর সর্বশেষ অবস্থা দেখতে পাবেন।</p>
+        <form class="status-form" id="status-form" novalidate>
+          <input type="tel" id="status-phone" placeholder="যেমন: 01XXXXXXXXX" inputmode="tel" autocomplete="tel" />
+          <button class="btn btn-amber" type="submit">অবস্থা দেখুন</button>
+        </form>
+        <p class="form-err" id="status-err"></p>
+        <div id="status-results"></div>
+      </section>
       <!-- ===================== চা ===================== -->
       <section aria-labelledby="tea-h">
         <div class="sec-head"><h2 id="tea-h">চা</h2><div class="rule"></div></div>
@@ -356,18 +368,6 @@
           <div class="step"><span class="num">২</span><h3>তথ্য দিন</h3><p>আপনার নাম, মোবাইল নম্বর আর ঠিকানা লিখুন, যাতে অর্ডারটি ঠিকমতো পৌঁছে দিতে পারি।</p></div>
           <div class="step"><span class="num">৩</span><h3>WhatsApp-এ পাঠান</h3><p>বোতাম চাপলেই পুরো অর্ডারটি WhatsApp-এ আমাদের কাছে চলে যাবে — ব্যস, অর্ডার সম্পন্ন!</p></div>
         </div>
-      </section>
-
-      <!-- ===================== অর্ডারের অবস্থা ===================== -->
-      <section aria-labelledby="status-h">
-        <div class="sec-head"><h2 id="status-h">অর্ডারের অবস্থা দেখুন</h2><div class="rule"></div></div>
-        <p class="sec-sub">অর্ডারের সময় যে মোবাইল নম্বরটি দিয়েছিলেন, সেটি লিখলেই আপনার অর্ডারগুলোর সর্বশেষ অবস্থা দেখতে পাবেন।</p>
-        <form class="status-form" id="status-form" novalidate>
-          <input type="tel" id="status-phone" placeholder="যেমন: 01XXXXXXXXX" inputmode="tel" autocomplete="tel" />
-          <button class="btn btn-amber" type="submit">অবস্থা দেখুন</button>
-        </form>
-        <p class="form-err" id="status-err"></p>
-        <div id="status-results"></div>
       </section>
     </main>
 
