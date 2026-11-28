@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ফরহাদ কফি শপ — অর্ডার ম্যানেজমেন্ট</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light dark;
+        --bg: #fdfcfa;
+        --surface: #ffffff;
+        --surface-2: #f3efe7;
+        --ink: #2b1d12;
+        --ink-soft: #5d4c3a;
+        --line: #e7ddcd;
+        --amber: #b45309;
+        --amber-strong: #92400e;
+        --amber-soft: #fdf0dd;
+        --leaf: #1e5631;
+        --leaf-soft: #e7f2e9;
+        --wa: #1faa55;
+        --wa-dark: #128c4b;
+        --shadow: 0 10px 30px rgba(64, 38, 10, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171310;
+          --surface: #221b15;
+          --surface-2: #2a211a;
+          --ink: #f3e9dc;
+          --ink-soft: #c9b8a4;
+          --line: #3d3125;
+          --amber: #f0a24a;
+          --amber-strong: #f7bc72;
+          --amber-soft: #3a2a16;
+          --leaf: #7fc98f;
+          --leaf-soft: #1d2f22;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hind Siliguri", system-ui, sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; line-height: 1.25; }
+      .brand-name { font-family: "Noto Serif Bengali", "Baloo Da 2", serif; font-weight: 800; }
+      .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+      header.top { background: #241407; color: #f7ead6; margin-bottom: 26px; }
+      header.top .wrap { padding: 26px 20px 22px; }
+      header.top h1 { margin: 0; font-size: 1.6rem; }
+      header.top p { margin: 2px 0 0; color: #e8d3b5; font-size: .95rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-family: inherit; font-weight: 700; font-size: 1rem;
+        border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
+        text-decoration: none; min-height: 46px; transition: transform .15s ease, background .15s ease;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-amber { background: var(--amber); color: #fff; }
+      .btn-amber:hover { background: var(--amber-strong); }
+      @media (prefers-color-scheme: dark) { .btn-amber { color: #241407; } }
+      .btn-plain { background: var(--surface-2); color: var(--ink); }
+      .btn-confirm { background: var(--leaf); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-confirm { color: #12240f; } }
+      .btn-cancel { background: #c22727; color: #fff; }
+      .gate {
+        max-width: 420px; margin: 40px auto; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: var(--shadow); padding: 26px 22px; text-align: center;
+      }
+      .gate h2 { margin: 0 0 6px; }
+      .gate p { margin: 0 0 16px; color: var(--ink-soft); }
+      .gate form { display: grid; gap: 12px; }
+      .gate input, .cancel-box textarea {
+        font-family: inherit; font-size: 1rem; color: var(--ink);
+        background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%;
+      }
+      .gate input:focus, .cancel-box textarea:focus { outline: 2px solid var(--amber); border-color: transparent; }
+      .form-err { color: #c22727; font-weight: 600; font-size: .93rem; display: none; margin: 0; }
+      @media (prefers-color-scheme: dark) { .form-err { color: #ff9c9c; } }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 6px; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+      .tab {
+        font-family: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+        background: var(--surface); color: var(--ink-soft); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 8px 16px; min-height: 42px;
+      }
+      .tab.on { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-strong); }
+      .note { font-weight: 600; color: var(--leaf); min-height: 1.4em; margin: 8px 0 0; }
+      .order-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 14px; box-shadow: var(--shadow); }
+      .order-card .oc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .order-card .oc-id { font-weight: 800; font-family: "Baloo Da 2", sans-serif; }
+      .order-card .oc-date { color: var(--ink-soft); font-size: .92rem; font-weight: 600; }
+      .order-card .oc-cust { margin: 8px 0 0; }
+      .order-card .oc-cust b { font-size: 1.05rem; }
+      .order-card .oc-meta { color: var(--ink-soft); font-size: .94rem; margin: 2px 0; }
+      .order-card ul { margin: 8px 0 6px; padding-left: 20px; }
+      .order-card .oc-total { font-weight: 800; color: var(--amber); font-size: 1.08rem; margin: 4px 0 0; }
+      .order-card .oc-reason { color: #c22727; font-weight: 600; margin: 4px 0 0; }
+      @media (prefers-color-scheme: dark) { .order-card .oc-reason { color: #ff9c9c; } }
+      .trxid-box {
+        background: var(--amber-soft); border: 1.5px dashed var(--amber); border-radius: 10px;
+        padding: 10px 14px; margin-top: 10px; font-size: 1.02rem;
+      }
+      .trxid-box .trx { font-weight: 800; font-size: 1.3rem; letter-spacing: .04em; font-family: "Poppins", sans-serif; }
+      .badge { display: inline-block; font-weight: 700; font-size: .88rem; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
+      .badge-pending { background: var(--amber-soft); color: var(--amber-strong); }
+      .badge-confirmed { background: var(--leaf-soft); color: var(--leaf); }
+      .badge-cancelled { background: #fde8e8; color: #c22727; }
+      @media (prefers-color-scheme: dark) { .badge-cancelled { background: #3d1d1d; color: #ff9c9c; } }
+      .oc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .cancel-box { display: none; margin-top: 12px; }
+      .cancel-box.open { display: grid; gap: 10px; }
+      .empty-note { text-align: center; color: var(--ink-soft); padding: 30px 0; }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <h1 class="brand-name">ফরহাদ কফি শপ</h1>
+        <p>অর্ডার ম্যানেজমেন্ট — Pending অর্ডার যাচাই করে Confirm বা Cancel করুন</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ===================== PIN GATE ===================== -->
+      <div class="gate" id="gate">
+        <h2>অ্যাডমিন প্রবেশ</h2>
+        <p>চালিয়ে যেতে PIN দিন</p>
+        <form id="pin-form" novalidate>
+          <input type="password" id="pin-input" placeholder="PIN" inputmode="numeric" autocomplete="off" />
+          <p class="form-err" id="pin-err">PIN সঠিক নয়। আবার চেষ্টা করুন।</p>
+          <button class="btn btn-amber" type="submit">প্রবেশ করুন</button>
+        </form>
+      </div>
+
+      <!-- ===================== ORDERS UI ===================== -->
+      <div id="admin-ui" style="display:none">
+        <div class="toolbar">
+          <div class="tabs" id="tabs">
+            <button class="tab on" type="button" data-filter="all">সব</button>
+            <button class="tab" type="button" data-filter="pending">Pending</button>
+            <button class="tab" type="button" data-filter="confirmed">Confirmed</button>
+            <button class="tab" type="button" data-filter="cancelled">Cancelled</button>
+          </div>
+          <button class="btn btn-plain" id="refresh-btn" type="button">🔄 রিফ্রেশ</button>
+        </div>
+        <p class="note" id="note"></p>
+        <div id="orders"></div>
+      </div>
+    </main>
+
+    <script>
+      var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[+d]; }); }
+
+      var SUPABASE_URL = "https://oyyfpbyzrppwvfsyfhxj.supabase.co";
+      var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95eWZwYnl6cnBwd3Zmc3lmaHhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODEzNjYsImV4cCI6MjExMTQ1NzM2Nn0.0hF4ndFARiT-VT_RvEiPHKhyBVsNRCRvPRn7zDBj_44";
+      var SB_HEADERS = { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+
+      var ADMIN_PIN = "747832";
+
+      var allOrders = [];
+      var currentFilter = "all";
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function fmtDate(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return bn(d.toLocaleString("en-GB", { timeZone: "Asia/Dhaka", day: "2-digit", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }));
+      }
+
+      function badgeHTML(st) {
+        if (st === "confirmed") return '<span class="badge badge-confirmed">Confirm হয়েছে ✅</span>';
+        if (st === "cancelled") return '<span class="badge badge-cancelled">Cancel হয়েছে ❌</span>';
+        return '<span class="badge badge-pending">Pending — যাচাই চলছে</span>';
+      }
+
+      function showNote(msg) {
+        var n = document.getElementById("note");
+        n.textContent = msg || "";
+      }
+
+      function orderCardHTML(o) {
+        var html = '<div class="order-card" data-card="' + o.id + '">';
+        html += '<div class="oc-head"><span class="oc-id">অর্ডার #' + bn(o.id) + '</span>' + badgeHTML(o.status) + "</div>";
+        html += '<p class="oc-date">' + esc(fmtDate(o.created_at)) + "</p>";
+        html += '<p class="oc-cust"><b>' + esc(o.customer_name) + '</b></p>';
+        html += '<p class="oc-meta">মোবাইল: <span dir="ltr">' + esc(o.phone) + "</span></p>";
+        html += '<p class="oc-meta">ঠিকানা: ' + esc(o.address) + "</p>";
+        html += "<ul>";
+        (o.items || []).forEach(function (it) {
+          html += "<li>" + esc(it.name) + " × " + bn(it.qty) + " = " + bn(it.line_total) + " টাকা</li>";
+        });
+        html += "</ul>";
+        html += '<p class="oc-total">সর্বমোট: ' + bn(o.total) + " টাকা</p>";
+        html += '<p class="oc-meta">পেমেন্ট: ' + (o.payment_method === "bkash" ? "বিকাশ" : "ক্যাশ অন ডেলিভারি") + "</p>";
+        if (o.payment_method === "bkash") {
+          html += '<div class="trxid-box">বিকাশ নম্বর: <b dir="ltr">' + esc(o.bkash_number || "") + '</b><br />Transaction ID: <span class="trx">' + esc(o.trxid || "") + "</span></div>";
+        }
+        if (o.status === "cancelled" && o.cancel_reason) {
+          html += '<p class="oc-reason">Cancel-এর কারণ: ' + esc(o.cancel_reason) + "</p>";
+        }
+        if (o.status === "pending") {
+          html += '<div class="oc-actions">' +
+            '<button class="btn btn-confirm" type="button" data-confirm="' + o.id + '">Confirm করুন</button>' +
+            '<button class="btn btn-cancel" type="button" data-cancel="' + o.id + '">Cancel করুন</button>' +
+            "</div>";
+          html += '<div class="cancel-box" id="cancel-box-' + o.id + '">' +
+            '<textarea rows="2" id="cancel-reason-' + o.id + '" placeholder="Cancel করার কারণ লিখুন (আবশ্যক)"></textarea>' +
+            '<button class="btn btn-cancel" type="button" data-cancel-confirm="' + o.id + '">Cancel নিশ্চিত করুন</button>' +
+            "</div>";
+        }
+        html += "</div>";
+        return html;
+      }
+
+      function renderOrders() {
+        var box = document.getElementById("orders");
+        var rows = allOrders.filter(function (o) {
+          return currentFilter === "all" || o.status === currentFilter;
+        });
+        if (!rows.length) {
+          box.innerHTML = '<p class="empty-note">কোনো অর্ডার পাওয়া যায়নি।</p>';
+          return;
+        }
+        box.innerHTML = rows.map(orderCardHTML).join("");
+      }
+
+      function loadOrders(noteMsg) {
+        var box = document.getElementById("orders");
+        box.innerHTML = '<p class="empty-note">অর্ডার লোড হচ্ছে…</p>';
+        fetch(SUPABASE_URL + "/rest/v1/orders?select=*&order=created_at.desc", { headers: SB_HEADERS })
+          .then(function (r) {
+            if (!r.ok) throw new Error("load failed");
+            return r.json();
+          })
+          .then(function (rows) {
+            allOrders = rows;
+            renderOrders();
+            showNote(noteMsg || "");
+          })
+          .catch(function () {
+            box.innerHTML = '<p class="empty-note">দুঃখিত, অর্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে রিফ্রেশ করুন।</p>';
+          });
+      }
+
+      function patchOrder(id, body, okMsg) {
+        fetch(SUPABASE_URL + "/rest/v1/orders?id=eq." + id, {
+          method: "PATCH",
+          headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json", "Prefer": "return=representation" },
+          body: JSON.stringify(body)
+        }).then(function (r) {
+          if (!r.ok) throw new Error("patch failed");
+          loadOrders(okMsg);
+        }).catch(function () {
+          alert("দুঃখিত, কাজটি করা যায়নি। আবার চেষ্টা করুন।");
+        });
+      }
+
+      document.getElementById("orders").addEventListener("click", function (e) {
+        var c = e.target.closest("[data-confirm]");
+        var x = e.target.closest("[data-cancel]");
+        var xc = e.target.closest("[data-cancel-confirm]");
+        if (c) {
+          patchOrder(c.getAttribute("data-confirm"), { status: "confirmed" }, "অর্ডারটি Confirm করা হয়েছে ✅");
+        } else if (xc) {
+          var id = xc.getAttribute("data-cancel-confirm");
+          var reason = document.getElementById("cancel-reason-" + id).value.trim();
+          if (!reason) {
+            alert("Cancel করার কারণ লিখুন।");
+            return;
+          }
+          patchOrder(id, { status: "cancelled", cancel_reason: reason }, "অর্ডারটি Cancel করা হয়েছে ❌");
+        } else if (x) {
+          var box = document.getElementById("cancel-box-" + x.getAttribute("data-cancel"));
+          if (box) box.classList.toggle("open");
+        }
+      });
+
+      document.getElementById("tabs").addEventListener("click", function (e) {
+        var t = e.target.closest("[data-filter]");
+        if (!t) return;
+        currentFilter = t.getAttribute("data-filter");
+        var tabs = document.querySelectorAll(".tab");
+        for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("on", tabs[i] === t);
+        renderOrders();
+      });
+
+      document.getElementById("refresh-btn").addEventListener("click", function () {
+        loadOrders("অর্ডার তালিকা রিফ্রেশ হয়েছে।");
+      });
+
+      function unlock() {
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("admin-ui").style.display = "block";
+        loadOrders("");
+      }
+
+      document.getElementById("pin-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = document.getElementById("pin-input").value.trim();
+        if (v === ADMIN_PIN) {
+          sessionStorage.setItem("forhad_admin_unlocked", "1");
+          unlock();
+        } else {
+          document.getElementById("pin-err").style.display = "block";
+        }
+      });
+
+      if (sessionStorage.getItem("forhad_admin_unlocked") === "1") unlock();
+    </script>
+  </body>
+</html>
